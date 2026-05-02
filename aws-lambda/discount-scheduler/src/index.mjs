@@ -2,7 +2,9 @@ import {getPool, sql} from "./db.mjs";
 
 const ACTIVATE_DISCOUNT_SQL = `
 UPDATE p
-SET p.IsDiscountActive = 1
+SET p.IsDiscountActive = 1,
+    p.OriginalPrice = p.Price,
+    p.Price = p.Price * 0.7
 FROM Products as p
 WHERE p.IsDiscountActive = 0 
     AND (p.DiscountStart IS NOT NULL 
@@ -13,11 +15,13 @@ WHERE p.IsDiscountActive = 0
 
 const DEACTIVATE_DISCOUNT_SQL = `
 UPDATE p
-SET p.IsDiscountActive = 0
+SET p.IsDiscountActive = 0,
+    p.Price = COALESCE(p.OriginalPrice, p.Price),
+    p.OriginalPrice = NULL
 FROM Products as p
 WHERE p.IsDiscountActive = 1 
     AND   (p.DiscountStart IS NULL 
-        OR p.DiscountStart IS NULL 
+        OR p.DiscountEnd IS NULL 
         OR @nowUtc < p.DiscountStart
         OR @nowUtc > p.DiscountEnd)    
 `;

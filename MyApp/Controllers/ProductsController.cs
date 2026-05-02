@@ -1,4 +1,4 @@
-﻿using MyApp.Data;
+using MyApp.Data;
 using MyApp.DTOs;
 using MyApp.Models;
 using MyApp.Services;
@@ -143,7 +143,8 @@ public class ProductsController : ControllerBase
             CreatedAt = p.CreatedAt,
             DiscountStart = p.DiscountStart,
             DiscountEnd = p.DiscountEnd,
-            IsDiscountActive = p.IsDiscountActive
+            IsDiscountActive = p.IsDiscountActive,
+            OriginalPrice = p.OriginalPrice
         };
     }
 

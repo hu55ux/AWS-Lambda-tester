@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace MyApp.Models;
 
@@ -12,6 +12,8 @@ public class Product
     public string? Description { get; set; }
     [Range(0.01, 999999.99)]
     public decimal Price { get; set; }
+    [Range(0.01, 999999.99)]
+    public decimal? OriginalPrice { get; set; }
     [MaxLength(100)]
     public string? Category { get; set; }
     public string? ImageUrl { get; set; }

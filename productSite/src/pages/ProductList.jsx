@@ -90,7 +90,18 @@ export default function ProductList () {
                                         </Link>
                                     </h2>
                                     <p className="text-muted small mb-2">{p.category || '—'}</p>
-                                    <p className="fw-semibold text-primary mb-3">${Number(p.price).toFixed(2)}</p>
+                                    {p.isDiscountActive && p.originalPrice ? (
+                                        <div className="d-flex align-items-center gap-2 mb-3">
+                                            <span className="text-muted text-decoration-line-through">
+                                                ${Number(p.originalPrice).toFixed(2)}
+                                            </span>
+                                            <span className="fw-bold text-danger fs-5">
+                                                ${Number(p.price).toFixed(2)}
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        <p className="fw-semibold text-primary mb-3">${Number(p.price).toFixed(2)}</p>
+                                    )}
                                     <p className="text-muted">
                                         <strong>Discount: </strong>{" "}
                                         {p.isDiscountActive ? (

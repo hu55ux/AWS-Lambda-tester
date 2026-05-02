@@ -1,4 +1,4 @@
-﻿namespace MyApp.DTOs;
+namespace MyApp.DTOs;
 
 public class ProductReadDto
 {
@@ -12,4 +12,5 @@ public class ProductReadDto
     public DateTime? DiscountStart { get; set; }
     public DateTime? DiscountEnd { get; set; }
     public bool IsDiscountActive { get; set; }
+    public decimal? OriginalPrice { get; set; }
 }

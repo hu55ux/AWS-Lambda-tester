@@ -64,8 +64,8 @@ export default function ProductEdit() {
         fd.append('Price', String(form.price))
         fd.append('Category', form.category)
 
-        fd.append('DiscountStart', new Date(form.discountStart).toISOString());
-        fd.append('DiscountEnd', new Date(form.discountEnd).toISOString());
+        if (form.discountStart) fd.append('DiscountStart', new Date(form.discountStart).toISOString());
+        if (form.discountEnd) fd.append('DiscountEnd', new Date(form.discountEnd).toISOString());
 
         if (file) fd.append('Image', file)
         try {

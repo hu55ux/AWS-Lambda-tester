@@ -91,7 +91,18 @@ export default function ProductDetails () {
                 <div className="col-md-7">
                     <h1 className="h2 mb-2">{product.name}</h1>
                     <p className="text-muted mb-3">{product.category || 'No category'}</p>
-                    <p className="display-6 text-primary mb-4">${Number(product.price).toFixed(2)}</p>
+                    {product.isDiscountActive && product.originalPrice ? (
+                        <div className="d-flex align-items-baseline gap-3 mb-4">
+                            <span className="text-muted text-decoration-line-through fs-4">
+                                ${Number(product.originalPrice).toFixed(2)}
+                            </span>
+                            <span className="display-6 fw-bold text-danger">
+                                ${Number(product.price).toFixed(2)}
+                            </span>
+                        </div>
+                    ) : (
+                        <p className="display-6 text-primary mb-4">${Number(product.price).toFixed(2)}</p>
+                    )}
                     <h2 className="h5">Description</h2>
                     <p className="mb-4">{product.description || '—'}</p>
                     <p className="small text-muted mb-4">Created: {formatDate(product.createdAt)}</p>
